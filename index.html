@@ -253,6 +253,7 @@
       <button type="button" class="nav-btn active" data-page="accueil" onclick="showPage('accueil')">Accueil</button>
       <button type="button" class="nav-btn" data-page="apropos" onclick="showPage('apropos')">À Propos</button>
       <button type="button" class="nav-btn" data-page="tutoriels" onclick="showPage('tutoriels')">Tutoriels</button>
+      <button type="button" class="nav-btn" data-page="communaute" onclick="showPage('communaute')">Communauté</button>
       <button type="button" class="nav-btn" data-page="adhesion" onclick="showPage('adhesion')">Adhésion</button>
       <button type="button" class="nav-btn" data-page="contact" onclick="showPage('contact')">Contact</button>
     </nav>
@@ -269,6 +270,7 @@
       <p>Communauté Francophone Débutants &amp; Experts — Aide, Support, Conseils &amp; Tutoriels en Français pour votre réussite sur SAP S/4HANA et Fiori.</p>
       <div class="btn-group">
         <button type="button" class="btn-outline-white" onclick="showPage('tutoriels')">Découvrir les Tutoriels</button>
+        <button type="button" class="btn-outline-white" onclick="showPage('communaute')">Rejoindre la communauté</button>
       </div>
     </div>
   </section>
@@ -451,6 +453,20 @@
   </div></section>
 </div>
 
+<!-- PAGE COMMUNAUTÉ : ACCÈS GRATUIT ET PREMIUM -->
+<div id="page-communaute" class="page-view">
+  <section class="s4h-hero"><div class="container"><h1>La communauté S4H CLUB</h1><p>Un espace francophone pour apprendre, partager et progresser sur SAP S/4HANA.</p></div></section>
+  <section class="section"><div class="container">
+    <h2 class="section-title">Deux niveaux d'accès</h2>
+    <p class="section-sub">Les ressources publiques restent accessibles librement. Les espaces réservés et services premium seront ouverts progressivement, après mise en place d'une authentification sécurisée.</p>
+    <div class="grid-2">
+      <div class="card offer"><span class="badge">Gratuit</span><h3>Communauté Découverte</h3><ul><li>Accès aux tutoriels et mini-guides publics</li><li>Consultation des ressources ouvertes du Hub</li><li>Possibilité de proposer des sujets et de demander des informations</li></ul><button type="button" class="btn-blue" onclick="showPage('tutoriels')">Consulter les ressources publiques</button></div>
+      <div class="card offer offer-gold"><span class="badge">Premium — ouverture progressive</span><h3>Communauté Premium</h3><ul><li>Parcours approfondis et ressources complémentaires</li><li>Échanges thématiques et entraide renforcée</li><li>Accès aux contenus réservés selon la formule retenue</li></ul><p><strong>Préinscription sans paiement :</strong> les modalités, tarifs et dates d'ouverture seront communiqués avant toute souscription.</p><button type="button" class="btn-blue" onclick="showPage('adhesion')">Demander un accès premium</button></div>
+    </div>
+    <div class="card" style="margin-top:22px"><h3>Un espace membre sécurisé est en préparation</h3><p>Les comptes personnels, la gestion des droits gratuit/premium et les éventuels paiements ne sont pas encore activés sur ce site. Cette page ne crée pas de compte et ne déclenche aucun paiement. Les demandes sont recueillies via le formulaire d'adhésion.</p><p>Le portail communautaire sera relié au Troubleshooting Hub 4 HANA lorsque l'authentification et les autorisations communes seront configurées.</p><a class="btn-gold" href="https://sap-guide-interactif.onrender.com" target="_blank" rel="noopener">Découvrir le Troubleshooting Hub ↗</a></div>
+  </div></section>
+</div>
+
 <!-- PAGE 4 : ADHÉSION -->
 <div id="page-adhesion" class="page-view">
   <section class="s4h-hero"><div class="container"><h1>Adhérer au S4H CLUB</h1><p>Présentez-nous votre profil et le parcours qui vous intéresse.</p></div></section>
@@ -472,6 +488,14 @@
             <option>Consultant confirmé</option>
           </select>
         </div>
+        <div class="form-group"><label for="adhAcces">Accès souhaité</label>
+          <select id="adhAcces" name="acces_souhaite" required>
+            <option value="">Choisir…</option>
+            <option value="gratuit">Communauté gratuite</option>
+            <option value="premium">Communauté premium — préinscription</option>
+            <option value="hub">Troubleshooting Hub</option>
+          </select>
+        </div>
         <div class="form-group"><label for="adhModule">Parcours souhaité</label>
           <select id="adhModule" name="parcours">
             <option>Prise en main SAP Fiori</option>
@@ -484,7 +508,7 @@
         </div>
         <div class="form-group"><label class="check"><input type="checkbox" name="residence" value="oui"> Je réside en France (condition d'accès à la pratique SAP Fiori).</label></div>
         <div class="form-group"><label class="check"><input type="checkbox" name="consentement" value="oui" required> J'accepte que mes informations soient utilisées pour traiter ma demande.</label></div>
-        <p class="form-note">Le nom, l'e-mail, le profil et le consentement sont obligatoires. Responsable du traitement : S4H CLUB. Vos données ne servent qu'à vous répondre. Vous pouvez retirer votre consentement et exercer vos droits : voir la <a href="#confidentialite" onclick="showPage('confidentialite'); return false;">politique de confidentialité</a>.</p>
+        <p class="form-note">Le nom, l'e-mail, le profil, l'accès souhaité et le consentement sont obligatoires. Responsable du traitement : l'exploitant du site en entreprise individuelle. Vos données servent à traiter votre demande et à vous répondre. Vous pouvez retirer votre consentement et exercer vos droits : voir la <a href="#confidentialite" onclick="showPage('confidentialite'); return false;">politique de confidentialité</a>.</p>
         <button type="submit" class="btn-blue">Envoyer ma demande</button>
       </form>
       <div id="adhesionStatus" class="form-status" role="status"></div>
@@ -536,7 +560,7 @@
     <h3>Responsable du traitement</h3>
     <p>Responsable du traitement : l'exploitant du site en entreprise individuelle, dont l'identité et l'adresse professionnelle sont à compléter. Contact pour toute question sur vos données : <a href="mailto:1mimi.94320@gmail.com">1mimi.94320@gmail.com</a>.</p>
     <h3>Données collectées</h3>
-    <p>Formulaire d'adhésion : nom et prénom, adresse e-mail, profil, parcours souhaité, résidence en France (le cas échéant) et consentement.<br>
+    <p>Formulaire d'adhésion et de demande d'accès : nom et prénom, adresse e-mail, profil, niveau d'accès souhaité, parcours souhaité, résidence en France (le cas échéant) et consentement.<br>
     Formulaire de contact : nom, adresse e-mail, sujet, message et consentement.<br>
     Formulaire de témoignage : nom à afficher, adresse e-mail, profil (facultatif), témoignage et autorisation de publication. L'adresse e-mail n'est pas publiée.</p>
     <h3>Finalités et base légale</h3>
