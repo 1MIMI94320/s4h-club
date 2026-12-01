@@ -176,6 +176,13 @@
     .offer ul { padding-left: 18px; margin-top: 0; flex: 1; }
     .offer-gold { border-top-color: var(--sap-gold); }
 
+    /* Mini-guides */
+    .guides { max-width: 800px; margin: 0 auto; display: grid; gap: 14px; }
+    .guide summary { cursor: pointer; font-weight: 700; color: var(--sap-dark); font-size: 1.1rem; }
+    .guide summary .badge { margin: 0 8px 0 0; }
+    .guide li { margin-bottom: 6px; }
+    .guide-warn { background: #fef3c7; color: #92400e; padding: 10px 12px; border-radius: 6px; margin-bottom: 0; }
+
     /* Formulaires */
     .form-card { max-width: 640px; margin: 0 auto; }
     .form-group { margin-bottom: 14px; }
@@ -378,6 +385,38 @@
       <div class="card"><span class="badge">Module 5 • Security &amp; Basis</span><h3>Rôles PFCG &amp; Diagnostic SU53</h3><p>Créer un rôle (<code>PFCG</code>), gérer un utilisateur (<code>SU01</code>), analyser un blocage (<code>SU53</code>) et un dump (<code>ST22</code>).</p><a href="https://sap-guide-interactif.onrender.com" target="_blank" rel="noopener" class="btn-blue">Fiches ST22/SU53 ↗</a></div>
       <div class="card"><span class="badge">Module 6 • BTP &amp; iRPA</span><h3>Automatisation SAP Build / iRPA</h3><p>Automatiser une saisie répétitive sur SAP GUI / Fiori via SAP Build Process Automation.</p><a href="https://sap-guide-interactif.onrender.com" target="_blank" rel="noopener" class="btn-blue">Fiches iRPA ↗</a></div>
     </div>
+  </div></section>
+
+  <section class="section" id="guides"><div class="container">
+    <h2 class="section-title">Mini-guides de diagnostic</h2>
+    <p class="section-sub">Quatre méthodes pour débuter. Cliquez sur un guide pour l'ouvrir. Entraînez-vous sur un système de formation ; les écrans et les droits requis varient selon la version.</p>
+    <div class="guides">
+      <details class="card guide">
+        <summary><span class="badge">ST22</span> Analyser un dump ABAP</summary>
+        <p><strong>Quand l'utiliser :</strong> Un programme s'arrête brutalement avec une erreur d'exécution.</p>
+        <ol><li>Lancez <code>ST22</code> et filtrez par date, heure et utilisateur.</li><li>Ouvrez le dump et notez le nom de l'erreur d'exécution (par exemple <code>TIME_OUT</code>) et le programme concerné.</li><li>Lisez les rubriques décrivant ce qui s'est passé et l'analyse de l'erreur.</li><li>Repérez la ligne signalée dans l'extrait du code source, puis la pile des appels.</li><li>Recherchez une SAP Note avec le nom de l'erreur et du programme, puis transmettez ces éléments à l'équipe de développement ou Basis.</li></ol>
+        <p class="guide-warn"><strong>Piège à éviter :</strong> Ne vous arrêtez pas au nom de l'erreur : les données saisies et le programme appelant orientent souvent le diagnostic.</p>
+      </details>
+      <details class="card guide">
+        <summary><span class="badge">SU53</span> Comprendre un refus d'autorisation</summary>
+        <p><strong>Quand l'utiliser :</strong> Un utilisateur reçoit un message indiquant qu'il n'est pas autorisé.</p>
+        <ol><li>Juste après le refus, l'utilisateur lance <code>/nSU53</code>.</li><li>Relevez l'objet d'autorisation, les champs et les valeurs contrôlées.</li><li>Comparez avec les autorisations de l'utilisateur et ses rôles (<code>SUIM</code>, <code>PFCG</code>).</li><li>Si le résultat n'explique pas le blocage, demandez à l'administrateur une trace d'autorisation avec <code>STAUTHTRACE</code>.</li><li>Faites valider le besoin, corrigez le rôle, puis testez à nouveau.</li></ol>
+        <p class="guide-warn"><strong>Piège à éviter :</strong> SU53 montre un contrôle en échec, pas forcément celui qui bloque. N'attribuez jamais un droit large pour contourner le problème.</p>
+      </details>
+      <details class="card guide">
+        <summary><span class="badge">SMGW</span> Surveiller la passerelle RFC</summary>
+        <p><strong>Quand l'utiliser :</strong> Un programme externe ou une connexion RFC enregistrée ne répond plus.</p>
+        <ol><li>Dans <code>SM59</code>, identifiez la destination RFC, l'identifiant de programme et la passerelle utilisés, puis testez la connexion.</li><li>Lancez <code>SMGW</code> sur la passerelle concernée et affichez les clients connectés.</li><li>Vérifiez que le programme attendu est enregistré avec le bon identifiant.</li><li>Consultez la trace de la passerelle autour de l'heure de l'incident.</li><li>Si l'accès est refusé, faites contrôler les règles <code>reginfo</code> et <code>secinfo</code> par l'équipe sécurité.</li></ol>
+        <p class="guide-warn"><strong>Piège à éviter :</strong> N'ouvrez pas les règles à tous les programmes ou à tous les serveurs pour débloquer une connexion.</p>
+      </details>
+      <details class="card guide">
+        <summary><span class="badge">SM58</span> Traiter un appel tRFC en erreur</summary>
+        <p><strong>Quand l'utiliser :</strong> Des données envoyées en RFC transactionnel n'arrivent pas dans le système cible.</p>
+        <ol><li>Lancez <code>SM58</code> et filtrez par période et utilisateur.</li><li>Relevez le texte d'erreur, la destination, le module fonction et l'identifiant de transaction.</li><li>Testez la destination dans <code>SM59</code> (connexion et autorisation).</li><li>Corrigez la cause : réseau, utilisateur technique, droits ou erreur applicative dans le système cible.</li><li>Après accord du responsable fonctionnel, relancez l'unité de traitement (LUW) concernée et vérifiez le résultat.</li></ol>
+        <p class="guide-warn"><strong>Piège à éviter :</strong> Ne relancez ni ne supprimez des entrées en masse : vous risquez des doublons ou une perte de données. Les files qRFC se suivent dans SMQ1 et SMQ2.</p>
+      </details>
+    </div>
+    <p style="text-align:center;margin:24px 0 0"><a href="https://sap-guide-interactif.onrender.com" target="_blank" rel="noopener" class="btn-gold">Approfondir dans le Troubleshooting Hub 4 HANA® ↗</a></p>
   </div></section>
 
   <section class="section section-white"><div class="container">
