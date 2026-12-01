@@ -325,6 +325,27 @@
       </div>
     </div>
   </section>
+
+  <section class="section" id="temoignage">
+    <div class="container">
+      <h2 class="section-title">Partagez votre témoignage</h2>
+      <p class="section-sub">Vous êtes membre du club ? Racontez votre expérience. Chaque témoignage est relu avant une éventuelle publication.</p>
+      <div class="card form-card">
+        <form onsubmit="handleFormSubmit(event, 'temoignageStatus')">
+          <input type="hidden" name="_subject" value="Témoignage S4H CLUB">
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-group"><label for="tmNom">Nom à afficher (prénom et initiale, par exemple)</label><input id="tmNom" name="nom_affiche" type="text" required></div>
+          <div class="form-group"><label for="tmEmail">Adresse e-mail (non publiée)</label><input id="tmEmail" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-group"><label for="tmProfil">Profil (facultatif)</label><input id="tmProfil" name="profil" type="text"></div>
+          <div class="form-group"><label for="tmTexte">Votre témoignage</label><textarea id="tmTexte" name="temoignage" rows="5" maxlength="600" required></textarea></div>
+          <div class="form-group"><label class="check"><input type="checkbox" name="consentement_publication" value="oui" required> J'autorise le S4H CLUB à publier sur ce site mon témoignage, le nom à afficher et le profil indiqués.</label></div>
+          <p class="form-note">Le profil est facultatif, les autres champs sont obligatoires. Vous pouvez retirer votre autorisation à tout moment : voir la <a href="#confidentialite" onclick="showPage('confidentialite'); return false;">politique de confidentialité</a>.</p>
+          <button type="submit" class="btn-blue">Envoyer mon témoignage</button>
+        </form>
+        <div id="temoignageStatus" class="form-status" role="status"></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- PAGE 2 : À PROPOS -->
@@ -478,13 +499,16 @@
     <p>S4H CLUB, <span data-info="siege">[à compléter]</span>. Contact pour toute question sur vos données : <span data-info="email">[à compléter]</span>.</p>
     <h3>Données collectées</h3>
     <p>Formulaire d'adhésion : nom et prénom, adresse e-mail, profil, parcours souhaité, résidence en France (le cas échéant) et consentement.<br>
-    Formulaire de contact : nom, adresse e-mail, sujet, message et consentement.</p>
+    Formulaire de contact : nom, adresse e-mail, sujet, message et consentement.<br>
+    Formulaire de témoignage : nom à afficher, adresse e-mail, profil (facultatif), témoignage et autorisation de publication. L'adresse e-mail n'est pas publiée.</p>
     <h3>Finalités et base légale</h3>
-    <p>Ces données servent à traiter votre demande d'adhésion ou à répondre à votre message. Le traitement repose sur votre consentement (article 6.1.a du RGPD), que vous pouvez retirer à tout moment.</p>
+    <p>Ces données servent à traiter votre demande d'adhésion, à répondre à votre message ou, avec votre autorisation, à publier votre témoignage sur ce site. Le traitement repose sur votre consentement (article 6.1.a du RGPD), que vous pouvez retirer à tout moment.</p>
     <h3>Destinataires et transferts</h3>
     <p>Les personnes de l'association chargées de traiter les demandes, ainsi que le prestataire d'envoi des formulaires, Formspree. Formspree héberge ses services chez Amazon Web Services aux États-Unis : vos données sont donc transférées hors de l'Union européenne. Formspree indique s'appuyer sur les clauses contractuelles types de la Commission européenne (<a href="https://formspree.io/security/" target="_blank" rel="noopener">page sécurité de Formspree</a>), dont une copie peut être demandée à l'adresse ci-dessus.</p>
     <h3>Durée de conservation</h3>
     <p><span data-info="conservation">[à compléter]</span></p>
+    <h3>Témoignages publiés</h3>
+    <p>Un témoignage publié reste en ligne jusqu'au retrait de votre autorisation. Il est alors retiré du site.</p>
     <h3>Vos droits</h3>
     <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et de portabilité de vos données, et du droit de retirer votre consentement. Écrivez à <span data-info="email">[à compléter]</span>. Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
     <h3>Cookies</h3>
